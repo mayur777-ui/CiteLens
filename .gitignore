@@ -1,0 +1,50 @@
+# ---- Secrets ----
+.env
+.env.local
+*.env
+!.env.example
+!.env.local.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# ---- Runtime storage (uploads, vector db, sqlite) ----
+backend/storage/
+backend/app/storage/
+
+# ---- Node / Next.js ----
+node_modules/
+.next/
+out/
+.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Editors / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Scratch ----
+/tmp/
+scratch/
+debug_out/

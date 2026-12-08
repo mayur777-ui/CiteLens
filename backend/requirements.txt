@@ -1,0 +1,32 @@
+# ---- Web framework ----
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+python-multipart>=0.0.20
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+
+# ---- LLM ----
+groq>=0.15
+
+# ---- PDF parsing (MIT licensed, exposes word bounding boxes) ----
+pdfplumber>=0.11.5
+
+# ---- Embeddings + reranking: ONNX runtime, no PyTorch ----
+fastembed>=0.7,<0.9
+
+# onnxruntime is pinned deliberately. Releases from 1.20 onwards are built
+# against the VS2022 C++ runtime (14.38+); on machines carrying only the VS2019
+# redistributable (14.29) they fail at import with:
+#   "DLL load failed while importing onnxruntime_pybind11_state"
+# 1.19.2 is the newest build that works there. If you have the latest
+# "Microsoft Visual C++ Redistributable" installed, you may raise this freely.
+onnxruntime==1.19.2
+
+# ---- Vector store: embedded local mode, no Docker/server ----
+qdrant-client>=1.15,<2.0
+
+# ---- Persistence ----
+SQLAlchemy>=2.0.36,<3.0
+
+# ---- Used by the coordinate-verification script in scripts/ ----
+Pillow>=10.3
